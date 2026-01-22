@@ -1,0 +1,13 @@
+# Java / Maven
+hospitalmanagementsystem/target/
+hospitalmanagementsystem/.idea/
+hospitalmanagementsystem/*.iml
+
+# Node / React
+hospital-frontend/node_modules/
+hospital-frontend/build/
+hospital-frontend/.env
+
+# System
+.DS_Store
+Thumbs.db
