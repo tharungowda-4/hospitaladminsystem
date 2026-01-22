@@ -43,8 +43,11 @@ public class DoctorService {
     public void removedoc(int idd) {
         drrepo.deleteById(idd);
     }
+<<<<<<< HEAD
 
     public void deletedoc() {
         drrepo.deleteAll();
     }
+=======
+>>>>>>> 63533052b631c87622f95758941e8b2995085ebb
 }

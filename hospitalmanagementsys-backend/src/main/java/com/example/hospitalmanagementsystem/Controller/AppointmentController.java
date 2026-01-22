@@ -16,6 +16,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/Appointment")
 @Data
+<<<<<<< HEAD
+=======
+@AllArgsConstructor
+@NoArgsConstructor
+>>>>>>> 63533052b631c87622f95758941e8b2995085ebb
 public class AppointmentController {
 
     @Autowired
@@ -45,6 +50,7 @@ public class AppointmentController {
         return "Updated Successfully";
     }
 
+<<<<<<< HEAD
     @DeleteMapping("/deleteall")
     public String deleteapp(){
         aptsrc.deleteapp();
@@ -55,6 +61,12 @@ public class AppointmentController {
     public String deleteapt(@PathVariable("id")int idd){
         aptsrc.deleteapt(idd);
         return "Deleted the appointment successfully";
+=======
+    @DeleteMapping("/delete/{id}")
+    public String deleteapt(@PathVariable("id")int idd){
+        aptsrc.deleteapt(idd);
+        return "deleted successfully";
+>>>>>>> 63533052b631c87622f95758941e8b2995085ebb
     }
 
 

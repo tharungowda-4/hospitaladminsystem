@@ -34,6 +34,7 @@ public class PatientController {
         return "Created Successfully";
     }
 
+<<<<<<< HEAD
     @PostMapping("/verify/{id}/{code}")
     public String verifyPatient(@PathVariable("id") int id, @PathVariable("code") String code) {
         if ("1234".equals(code)) {
@@ -46,16 +47,21 @@ public class PatientController {
         }
         return "Verification Failed";
     }
+=======
+>>>>>>> 63533052b631c87622f95758941e8b2995085ebb
     @PutMapping("/updatepatient")
     public String updatepatient(@RequestBody Patient pat){
         ptsrc.updatepatient(pat);
         return "Updated Successfully";
     }
+<<<<<<< HEAD
     @DeleteMapping("/deleteall")
     public String deleteallpat(){
         ptsrc.deleteallpat();
         return "Deleted successfully";
     }
+=======
+>>>>>>> 63533052b631c87622f95758941e8b2995085ebb
 
     @DeleteMapping("/delete/{id}")
     public String deletepat(@PathVariable("id")int idd){

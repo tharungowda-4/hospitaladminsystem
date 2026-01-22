@@ -38,6 +38,7 @@ public class DoctorController {
         return "Updated Successfully";
     }
 
+<<<<<<< HEAD
     @DeleteMapping("/deletealldoc")
     public String deletedoc(){
         drsrc.deletedoc();
@@ -48,5 +49,11 @@ public class DoctorController {
     public String removedoc(@PathVariable("id") int idd){
         drsrc.removedoc(idd);
         return "deleted doctor Successfully";
+=======
+    @DeleteMapping("/erasedoc/{id}")
+    public String removedoc(@PathVariable("id") int idd){
+        drsrc.removedoc(idd);
+        return "deleted Successfully";
+>>>>>>> 63533052b631c87622f95758941e8b2995085ebb
     }
 }

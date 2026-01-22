@@ -20,7 +20,10 @@ public class Patient {
     private String name;
     private String gender;
     private String illness;
+<<<<<<< HEAD
     private int age;
     private String Phonenum;
     private boolean verified;
+=======
+>>>>>>> 63533052b631c87622f95758941e8b2995085ebb
 }
