@@ -41,11 +41,9 @@ public class AppointmentService {
     public void deleteapt(int idd) {
         aptrepo.deleteById(idd);
     }
-<<<<<<< HEAD
 
     public void deleteapp() {
         aptrepo.deleteAll();
     }
-=======
->>>>>>> 63533052b631c87622f95758941e8b2995085ebb
+
 }

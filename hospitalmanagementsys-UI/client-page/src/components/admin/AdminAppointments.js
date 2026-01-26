@@ -1,13 +1,17 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { getAuthHeader } from "../../services/AuthService";
 
 const AdminAppointments = () => {
   const [appointments, setAppointments] = useState([]);
 
   useEffect(() => {
     axios
-      .get("http://localhost:8080/api/v1/Appointment/appointmentlist")
-      .then((res) => setAppointments(res.data));
+      .get("http://localhost:8080/api/v1/appointment/appointmentlist",{
+        headers:getAuthHeader()
+      })
+      .then((res) => setAppointments(res.data))
+      .catch(err=>console.error("Unauthorized access:",err));
   }, []);
 
   return (

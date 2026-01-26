@@ -21,8 +21,5 @@ public class Doctor {
     private String name;
     private String Specialist;
     private int experience;
-<<<<<<< HEAD
     private String description;
-=======
->>>>>>> 63533052b631c87622f95758941e8b2995085ebb
 }

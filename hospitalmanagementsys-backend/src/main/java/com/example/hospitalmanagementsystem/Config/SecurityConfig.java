@@ -22,33 +22,41 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable()) // Disabled for simplified frontend interaction
+                // ✅ ENABLE CORS (THIS WAS MISSING)
+                .cors(withDefaults())
+
+                // Disable CSRF for APIs
+                .csrf(csrf -> csrf.disable())
+
                 .authorizeHttpRequests(auth -> auth
-                        // Public Patient Routes
+
+                        // ✅ Allow CORS preflight
+                        .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
+
+                        // Public routes
                         .requestMatchers("/api/v1/doctor/alldoctors").permitAll()
                         .requestMatchers("/api/v1/patient/createpatient").permitAll()
-                        .requestMatchers("/api/v1/Appointment/createappointment").permitAll()
+                        .requestMatchers("/api/v1/appointment/createappointment").permitAll()
 
-                        // Protected Admin Routes
+                        // Protected routes (FIXED case)
                         .requestMatchers("/api/v1/patient/**").hasRole("ADMIN")
-                        .requestMatchers("/api/v1/Appointment/**").hasRole("ADMIN")
+                        .requestMatchers("/api/v1/appointment/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/billing/**").hasRole("ADMIN")
+
                         .anyRequest().authenticated()
                 )
                 .httpBasic(withDefaults());
+
         return http.build();
     }
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        // Allow the React frontend URL
+
         configuration.setAllowedOrigins(List.of("http://localhost:3000"));
-        // Allow all standard REST methods
-        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        // Allow the Authorization header we use in AuthService
-        configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type"));
-        // Allow credentials (necessary for Basic Auth)
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
@@ -58,12 +66,13 @@ public class SecurityConfig {
 
     @Bean
     public InMemoryUserDetailsManager userDetailsService() {
-        // This generates the Admin user with a static password for the dashboard
         UserDetails admin = User.withDefaultPasswordEncoder()
                 .username("admin")
                 .password("admin123")
                 .roles("ADMIN")
                 .build();
+
         return new InMemoryUserDetailsManager(admin);
     }
 }
+

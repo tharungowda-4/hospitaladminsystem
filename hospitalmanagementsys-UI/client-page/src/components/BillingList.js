@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import { getAuthHeader } from "../services/AuthService";
 
 const BillingList = () => {
   const [bills, setBills] = useState([]);
@@ -8,7 +9,9 @@ const BillingList = () => {
   useEffect(() => {
     // Fetches data from BillController @GetMapping("/allbilling")
     axios
-      .get("http://localhost:8080/api/v1/billing/allbilling")
+      .get("http://localhost:8080/api/v1/billing/allbilling",{
+        headers:getAuthHeader()
+      })
       .then((res) => setBills(res.data))
       .catch((err) => console.error("Error fetching bills:", err));
   }, []);

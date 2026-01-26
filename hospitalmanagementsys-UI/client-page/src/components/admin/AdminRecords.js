@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { getAuthHeader } from "../../services/AuthService";
 
 const AdminRecords = () => {
   const [patients, setPatients] = useState([]);
   const [bills, setBills] = useState([]);
 
   useEffect(() => {
+    const config = {headers:getAuthHeader()};
     axios
-      .get("http://localhost:8080/api/v1/patient/getallpatients")
+      .get("http://localhost:8080/api/v1/patient/getallpatients",config)
       .then((res) => setPatients(res.data));
     axios
-      .get("http://localhost:8080/api/v1/billing/allbilling")
+      .get("http://localhost:8080/api/v1/billing/allbilling",config)
       .then((res) => setBills(res.data));
   }, []);
 

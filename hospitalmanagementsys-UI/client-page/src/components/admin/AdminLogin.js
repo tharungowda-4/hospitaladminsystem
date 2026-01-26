@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { login } from "../../services/Authservice";
+import { login } from "../../services/AuthService";
 
 const AdminLogin = () => {
   const [credentials, setCredentials] = useState({
